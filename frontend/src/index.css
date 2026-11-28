@@ -1,0 +1,187 @@
+@import url("https://api.fontshare.com/v2/css?f[]=boska@500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap");
+
+@import "tailwindcss";
+
+/* ─── Hallmark Ashfield Stoneware · Kiln Colourway ─────────────────────────
+   Design tokens extracted from the actual Kiln theme CSS.
+   Light bisque colourway: warm ivory ground, terracotta accent.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --color-paper:   oklch(96.5% 0.014 80);   /* warm ivory  */
+  --color-paper-2: oklch(93%   0.02  78);   /* warm cream  */
+  --color-paper-3: oklch(89.5% 0.026 76);   /* warm sand   */
+
+  /* Typography */
+  --color-ink:     oklch(20%   0.02  40);   /* near-black warm  */
+  --color-ink-2:   oklch(33%   0.022 45);   /* dark warm brown  */
+  --color-muted:   oklch(46%   0.026 50);   /* muted stone      */
+
+  /* Rule / separator */
+  --color-rule:    oklch(20%   0.02  40 / 0.14);
+
+  /* Accent – terracotta */
+  --color-accent:     oklch(50%   0.16  58);
+  --color-accent-ink: oklch(96.5% 0.014 80);
+  --color-focus:      oklch(52%   0.18  58);
+
+  /* Status */
+  --color-success: oklch(76% 0.13 150);
+  --color-error:   oklch(72% 0.15  27);
+  --color-warning: oklch(78% 0.14  70);
+
+  /* Shadows */
+  --shadow-card: 0 40px 80px -36px oklch(30% 0.04 50 / 0.45);
+  --shadow-sm:   0  2px  8px -2px  oklch(20% 0.02 40 / 0.12);
+
+  /* Typography */
+  --font-display: "Boska", "Iowan Old Style", Georgia, serif;
+  --font-body:    "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  /* Shape */
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --rule-hair:   1px;
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Spacing */
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 64px;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  line-height: 1.6;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+p, span, td, th, label, input, button, a {
+  font-family: var(--font-body);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-paper-2); }
+::-webkit-scrollbar-thumb { background: var(--color-paper-3); border-radius: 3px; }
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Utility classes used by components ─────────────────────────────────── */
+.kiln-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  transition: background-color var(--dur-short) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+.kiln-btn-primary:hover { background: var(--color-ink); }
+.kiln-btn-primary:active { transform: translateY(1px); }
+.kiln-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.kiln-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  transition: background-color var(--dur-short) var(--ease-out),
+              border-color var(--dur-short) var(--ease-out);
+}
+.kiln-btn-ghost:hover { background: var(--color-paper-2); border-color: var(--color-muted); }
+.kiln-btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.kiln-card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.kiln-input {
+  font-family: var(--font-body);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  transition: border-color var(--dur-short) var(--ease-out);
+  outline: none;
+  width: 100%;
+}
+.kiln-input:hover { border-color: var(--color-muted); }
+.kiln-input:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px oklch(50% 0.16 58 / 0.12); }
+
+/* ─── Toast animations ───────────────────────────────────────────────────── */
+@keyframes slideInRight {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+.toast-enter { animation: slideInRight 0.3s var(--ease-out) forwards; }
+.toast-exit  { animation: fadeOut 0.25s ease-in forwards; }
+
+/* ─── Page fade-in ───────────────────────────────────────────────────────── */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: pageFadeIn 0.3s var(--ease-out) forwards; }
