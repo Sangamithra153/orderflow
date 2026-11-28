@@ -5,17 +5,17 @@ export const exportService = {
     const q = new URLSearchParams()
     if (params.status && params.status !== 'ALL') q.set('status', params.status)
     if (params.ref) q.set('search', params.ref)
-    const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+    const base = import.meta.env.VITE_API_BASE_URL || 'https://orderflow-production-5fcadc42.up.railway.app/api'
     return `${base}/export/orders?${q.toString()}`
   },
 
   getInventoryCsvUrl: () => {
-    const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+    const base = import.meta.env.VITE_API_BASE_URL || 'https://orderflow-production-5fcadc42.up.railway.app/api'
     return `${base}/export/inventory`
   },
 
   getAnalyticsCsvUrl: () => {
-    const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+    const base = import.meta.env.VITE_API_BASE_URL || 'https://orderflow-production-5fcadc42.up.railway.app/api'
     return `${base}/export/analytics`
   },
 
