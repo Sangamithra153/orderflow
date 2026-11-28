@@ -172,7 +172,7 @@ export default function Checkout() {
   const inputStyle = { borderRadius: 10 }
 
   // ─── STEP 1: Cart Review (with quantity updates and item removal) ─────────
-  const StepCart = () => (
+  const renderStepCart = () => (
     <div>
       <h2 style={sectionHead}>Review Your Cart</h2>
       <div className="kiln-card" style={{ marginBottom: 24, overflow: 'hidden' }}>
@@ -231,7 +231,7 @@ export default function Checkout() {
   )
 
   // ─── STEP 2: Customer Info ───────────────────────────────────────────────
-  const StepInfo = () => (
+  const renderStepInfo = () => (
     <div>
       <h2 style={sectionHead}>Customer & Delivery Details</h2>
 
@@ -322,7 +322,7 @@ export default function Checkout() {
   )
 
   // ─── STEP 3: Order Review ────────────────────────────────────────────────
-  const StepReview = () => (
+  const renderStepReview = () => (
     <div>
       <h2 style={sectionHead}>Review & Confirm Order</h2>
 
@@ -385,7 +385,7 @@ export default function Checkout() {
   )
 
   // ─── STEP 4: Confirmation ────────────────────────────────────────────────
-  const StepConfirmation = () => (
+  const renderStepConfirmation = () => (
     <div style={{ textAlign: 'center', paddingTop: 20 }}>
       <div style={{
         width: 72, height: 72, borderRadius: '50%',
@@ -478,10 +478,10 @@ export default function Checkout() {
 
       <StepIndicator step={step} />
 
-      {step === 1 && <StepCart />}
-      {step === 2 && <StepInfo />}
-      {step === 3 && <StepReview />}
-      {step === 4 && <StepConfirmation />}
+      {step === 1 && renderStepCart()}
+      {step === 2 && renderStepInfo()}
+      {step === 3 && renderStepReview()}
+      {step === 4 && renderStepConfirmation()}
     </div>
   )
 }

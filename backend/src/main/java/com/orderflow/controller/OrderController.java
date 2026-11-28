@@ -16,6 +16,19 @@ import java.util.List;
 public class OrderController {
 
     private final OrderService orderService;
+    private final com.orderflow.config.DataInitializer dataInitializer;
+
+    @PostMapping("/seed")
+    public ResponseEntity<String> seedOrders() {
+        dataInitializer.seedOrders();
+        return ResponseEntity.ok("Successfully seeded orders");
+    }
+
+    @GetMapping("/seed")
+    public ResponseEntity<String> seedOrdersGet() {
+        dataInitializer.seedOrders();
+        return ResponseEntity.ok("Successfully seeded orders");
+    }
 
     @PostMapping
     public ResponseEntity<OrderResponse> createOrder(@Valid @RequestBody CreateOrderRequest request) {
