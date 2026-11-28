@@ -1,7 +1,77 @@
 # OrderFlow – Commerce Order Management Console
 
 > **Thoughtful Commerce. Seamless Fulfilment.**  
-> A boutique, production-grade commerce order management console engineered for phone-order retail teams and store fulfilment operations.
+> A boutique, production-grade commerce order management console engineered for phone-order retail teams and store fulfilment operations.  
+> Built for the **Fynd Full Stack Developer (SDE 1) Hackathon**.
+
+---
+
+## 🏆 Quick Demo Credentials & Guide for Judges & Evaluators
+
+Welcome judges! You can explore the live application immediately without manual configuration or typing credentials.
+
+### 🔑 Pre-Seeded Staff Accounts
+
+The application automatically seeds 4 realistic staff accounts into MySQL. On the **Login Page (`/login`)**, you can click any of the **one-click autofill buttons** in the *"Quick Demo Accounts"* section:
+
+| Role | Staff Name | Email Address | Password | Permissions & Features to Evaluate |
+|---|---|---|---|---|
+| **Store Manager** ⭐ *(Recommended)* | Sunita Rao | `manager@orderflow.internal` | `manager123` | **Full Store Control**: Access to Dashboard, Operations Center, Analytics, Orders, Inventory, plus the exclusive **Staff Approvals Console** (`/staff`) to approve or reject pending staff registrations. |
+| **Operations Staff** | Aarav Patel | `aarav@orderflow.internal` | `ops123` | **Front-of-House**: Taking phone orders, 4-step checkout, tracking delivery places (city/state), search, and CSV export. |
+| **Fulfilment Staff** | Vikram Malhotra | `vikram@orderflow.internal` | `fulfil123` | **Warehouse & Packing**: Stepping orders through `PLACED` → `PACKED` → `SHIPPED`, and viewing inventory restock alerts. |
+| **Pending Staff** *(New Hire)* | Rohan Verma | `rohan@orderflow.internal` | `rohan123` | **Approval Gate Evaluation**: Signing in with this account immediately triggers the **`403 Forbidden`** security alert (*"Account pending approval from Store Manager"*). Log in as Manager to approve him! |
+
+---
+
+### ⚡ 2-Minute Evaluator Tour (Step-by-Step)
+
+1. **Boutique Storefront (`/`)**: Open `http://localhost:5173/` to view the Hallmark Kiln-inspired landing page with editorial commerce imagery. Click **Get Started** or **Staff Sign In**.
+2. **Instant Sign-In (`/login`)**: Under *"Quick Demo Accounts"*, click **Store Manager** and click **Sign In**.
+3. **Operations Center (`/operations`)**: Inspect dynamic store telemetry, clickable actionable alerts (e.g. *"3 orders are awaiting packing"*), and the real database audit feed (`operational_activities`).
+4. **Phone Order Intake & Catalogue (`/create-order`)**: Browse 6 seeded commerce products. Notice stock indicators (`In Stock`, `Low Stock ≤5`, `Out of Stock`). Add items to the cart (the out-of-stock Wireless Speaker is locked).
+5. **4-Step Checkout Wizard (`/checkout`)**:
+   - *Step 1*: Review line-item quantities and live subtotals.
+   - *Step 2*: Capture Customer Name, Phone, and Delivery Address (City, State, Indian PIN Code).
+   - *Step 3*: Pre-submission order summary review.
+   - *Step 4*: Successful placement screen with generated reference (e.g., `ORD-261128134237-8941`).
+6. **Order Search by Delivery Place (`/orders`)**: 
+   - Notice the dedicated **Delivery Place** column displaying City, State, and street address with a terracotta `MapPin`.
+   - Search by city (e.g. type `"Bengaluru"` or `"Kolkata"`) to instantly filter orders.
+   - Click **Export Orders (CSV)** to download a clean CSV file matching active filters.
+7. **Fulfilment Stepper & Safe Cancellation (`/orders/:id`)**:
+   - Open any order to see the visual horizontal stepper.
+   - Advance from `PLACED` → `Mark Packed` → `Mark Shipped`.
+   - Test safe cancellation on a placed/packed order: stock is atomically restored in MySQL, and repeated cancellation is rejected with `HTTP 400`.
+8. **Analytics Dashboard (`/analytics`)**:
+   - Inspect Net Revenue (`BigDecimal`, strictly excluding cancelled orders), Total Orders, AOV, Units Sold, and Cancellation Rate.
+   - Toggle the interactive SVG revenue chart between `Daily`, `Weekly`, and `Monthly`.
+   - View the ranked Best-Selling Products leaderboard and click **Export Report (CSV)**.
+9. **Smart Inventory Restock Recommendations (`/inventory`)**:
+   - Switch to the **Smart Restock Recommendations** tab.
+   - Adjust the **Reorder Target** (e.g. 20) or **Low Stock Threshold** (e.g. 5) to see real-time suggested restock units (`Target - Current Stock`) and estimated replenishment costs.
+   - Click **Export Inventory (CSV)**.
+10. **Staff Approval Workflow (`/staff`)**:
+    - As Store Manager, click **Staff Approvals** in the sidebar (alert badge shows pending applicants).
+    - Review Rohan Verma's application and click **Approve** (green tick).
+    - Sign out and sign in with Rohan's account (`rohan@orderflow.internal` / `rohan123`) – access is now granted!
+
+---
+
+### 🚀 Running the Project in 2 Commands
+
+```powershell
+# Terminal 1: Backend (Spring Boot 3 / Java 21)
+cd backend
+mvn spring-boot:run "-Dspring-boot.run.jvmArguments=-XX:+EnableDynamicAgentLoading"
+# API running on http://localhost:8080
+
+# Terminal 2: Frontend (React 18 / Vite 6)
+cd frontend
+npm install
+npm run dev
+# Web Console running on http://localhost:5173
+```
+*Note: MySQL must be running on `localhost:3306` with user `root` and password `root123` (or set `$env:DB_PASSWORD`). All 18 automated tests can be verified at any time with `mvn test`.*
 
 ---
 
